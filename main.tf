@@ -286,6 +286,7 @@ resource "aws_cloudfront_distribution" "default" {
       compress                   = ordered_cache_behavior.value.compress
       response_headers_policy_id = ordered_cache_behavior.value.response_headers_policy_id
       trusted_signers            = var.trusted_signers
+      trusted_key_groups         = ordered_cache_behavior.value.trusted_key_groups
 
       dynamic "grpc_config" {
         for_each = ordered_cache_behavior.value.grpc_config != null ? [ordered_cache_behavior.value.grpc_config] : []

@@ -341,6 +341,13 @@ variable "ordered_cache" {
 
     response_headers_policy_id = optional(string, "")
 
+    # Scoped to this one behavior, unlike `trusted_signers`, which is a single list applied to
+    # every ordered cache behavior (see the `trusted_signers` variable below). Lets one behavior
+    # (e.g. a `/media/*` path pattern) require signed URLs/cookies via a CloudFront key group
+    # without forcing that requirement onto every other ordered cache behavior on the distribution.
+    # CloudFront rejects a behavior that sets both this and (a non-empty) `trusted_signers`.
+    trusted_key_groups = optional(list(string), [])
+
     grpc_config = optional(object({
       enabled = bool
     }), { enabled = false })

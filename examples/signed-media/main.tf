@@ -33,7 +33,7 @@ resource "aws_cloudfront_key_group" "signer" {
 # /api/* sets nothing, and stays reachable with no signature at all — proving
 # trusted_key_groups is scoped to the one ordered_cache entry that sets it,
 # not applied distribution-wide the way the single, global trusted_signers
-# variable is (see the README's "Signed URLs and cookies" section).
+# variable is.
 
 module "cdn" {
   source = "../../"
